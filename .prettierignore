@@ -1,0 +1,12 @@
+node_modules
+pnpm-lock.yaml
+dist
+coverage
+.turbo
+.expo
+.wrangler
+apps/mobile/ios
+apps/mobile/android
+packages/shared-types/src/database.types.ts
+supabase/migrations
+supabase/seed.sql

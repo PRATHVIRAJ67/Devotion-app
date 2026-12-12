@@ -1,0 +1,22 @@
+{
+  "name": "@mantra/shared-types",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Zod schemas shared by the app and Workers, plus generated Supabase database types.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./database": "./src/database.types.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

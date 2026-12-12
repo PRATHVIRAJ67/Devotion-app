@@ -1,0 +1,13 @@
+packages:
+  - apps/*
+  - workers/*
+  - packages/*
+  - supabase
+
+# pnpm blocks dependency install scripts by default. true = allowed to build, false = skip
+# quietly (@parcel/watcher ships prebuilt binaries for Jest watch mode).
+allowBuilds:
+  esbuild: true
+  supabase: true
+  workerd: true
+  '@parcel/watcher': false

@@ -1,0 +1,34 @@
+{
+  "name": "mantra-puja-calendar",
+  "private": true,
+  "description": "Mantra & Puja Calendar – Daily Panchang & Tithi. Monorepo: Expo app, Cloudflare Workers, Supabase.",
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "check": "turbo run typecheck lint test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "setup:env": "node scripts/setup-env.mjs",
+    "db:types": "pnpm --filter @mantra/db run gen:types",
+    "mobile": "pnpm --filter @mantra/mobile run start",
+    "mobile:go": "pnpm --filter @mantra/mobile run start:go",
+    "android": "pnpm --filter @mantra/mobile run android",
+    "ios": "pnpm --filter @mantra/mobile run ios",
+    "api": "pnpm --filter @mantra/api run dev"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^16.5.0",
+    "prettier": "^3.10.2",
+    "turbo": "^2.11.14",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}

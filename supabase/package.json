@@ -1,0 +1,26 @@
+{
+  "name": "@mantra/db",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Supabase migrations, seed, RLS tests and Docker-free type generation.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "gen:types": "tsx scripts/gen-types.ts",
+    "gen:types:remote": "supabase gen types typescript --linked --schema public > ../packages/shared-types/src/database.types.ts",
+    "start": "supabase start",
+    "reset": "supabase db reset",
+    "push": "supabase db push --remote --include-seed"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-pgvector": "^0.1.3",
+    "@mantra/shared-types": "workspace:*",
+    "@types/node": "^22.20.8",
+    "supabase": "^3.6.0",
+    "tsx": "^4.23.15",
+    "vitest": "^5.1.2"
+  }
+}
