@@ -17,12 +17,35 @@ apps/mobile/            Expo SDK 58 app (Expo Router, NativeWind, TanStack Query
 workers/api/            Cloudflare Worker API (Hono 5, Zod)
 packages/ui/            Design tokens (tokens.json), colour/contrast utils, NativeWind preset
 packages/shared-types/  Zod schemas shared by app + Workers, generated Supabase types
+packages/panchang-core/ Panchang + vrat engine (pure TS, runs on-device and in Workers)
 supabase/               config.jsonc, migrations, seed, RLS tests, Docker-free type generation
 .github/workflows/      CI, Worker deploy on main, EAS build on tags
 ```
 
-Packages that arrive with later build steps: `packages/panchang-core` (step 2), `workers/cron`
-(step 3) and `apps/web` (step 9).
+Packages that arrive with later build steps: `workers/cron` (step 3) and `apps/web` (step 9).
+
+## Panchang engine
+
+`packages/panchang-core` computes everything from `astronomy-engine` (MIT); there is no Swiss
+Ephemeris. It uses the Lahiri ayanamsa, Udaya tithi (the tithi at sunrise names the day), Amanta
+and Purnimanta months with Adhik masa, and Rahu Kaal, Yamaganda, Gulika, Abhijit and Choghadiya.
+
+```ts
+import { PanchangCalendar, computeDay } from '@mantra/panchang-core';
+
+const bengaluru = { latitude: 12.97194, longitude: 77.59369, timeZone: 'Asia/Kolkata' };
+computeDay(bengaluru, '2026-12-12'); // sunrise, tithis with end times, masa, Rahu Kaal …
+new PanchangCalendar(bengaluru).observances('2026-12-01', '2026-12-31', { ekadashiSchool: 'smarta' });
+```
+
+Vrat rules are data (`VRAT_RULES`), not if/else code. Every observance carries a one-line reason
+for the UI, such as "Chaturthi is active when the moon rises at 8:42 PM."
+
+The golden tests in `test/golden` compare the engine with published Drik Panchang data for
+Bengaluru, Mangaluru, Mumbai, Chennai, New Delhi, New Jersey and London. They cover complete
+2026 lists of Ekadashi, Sankashti, Masik Shivaratri and Pradosh; Ganesh Chaturthi, Diwali and
+Maha Shivaratri for 2025–2027; and sunrise, tithi, nakshatra and kaal times. Reviewed differences
+go in `known-mismatches.ts`, and any new difference fails the test.
 
 ## Prerequisites
 

@@ -1,0 +1,23 @@
+{
+  "name": "@mantra/panchang-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pure TypeScript panchang and vrat engine shared by the app (offline) and the Workers.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "astronomy-engine": "^2.1.19"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "vitest": "^5.1.2",
+    "@mantra/shared-types": "workspace:*"
+  }
+}
