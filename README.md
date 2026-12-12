@@ -35,7 +35,9 @@ import { PanchangCalendar, computeDay } from '@mantra/panchang-core';
 
 const bengaluru = { latitude: 12.97194, longitude: 77.59369, timeZone: 'Asia/Kolkata' };
 computeDay(bengaluru, '2026-12-12'); // sunrise, tithis with end times, masa, Rahu Kaal …
-new PanchangCalendar(bengaluru).observances('2026-12-01', '2026-12-31', { ekadashiSchool: 'smarta' });
+new PanchangCalendar(bengaluru).observances('2026-12-01', '2026-12-31', {
+  ekadashiSchool: 'smarta',
+});
 ```
 
 Vrat rules are data (`VRAT_RULES`), not if/else code. Every observance carries a one-line reason
