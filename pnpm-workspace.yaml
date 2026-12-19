@@ -11,3 +11,8 @@ allowBuilds:
   supabase: true
   workerd: true
   '@parcel/watcher': false
+
+# Flat node_modules (like npm). React Native's native (CMake) builds on Windows break past the
+# 260-character path limit, and the isolated layout's .pnpm/<name>@<hash>/node_modules/<name>
+# folders push generated paths over it. Expo supports the hoisted layout.
+nodeLinker: hoisted
