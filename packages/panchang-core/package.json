@@ -2,7 +2,24 @@
   "name": "@mantra/panchang-core",
   "version": "0.1.0",
   "private": true,
-  "description": "Pure TypeScript panchang and vrat engine shared by the app (offline) and the Workers.",
+  "description": "Hindu calendar (panchang) and vrat date engine in pure TypeScript. Works offline.",
+  "keywords": [
+    "panchang",
+    "panchangam",
+    "hindu-calendar",
+    "tithi",
+    "nakshatra",
+    "ekadashi",
+    "rahu-kaal",
+    "vrat"
+  ],
+  "license": "MIT",
+  "author": "Prathviraj Holla",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PRATHVIRAJ67/Devotion-app.git",
+    "directory": "packages/panchang-core"
+  },
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
@@ -10,7 +27,8 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:npm": "node scripts/build-npm.mjs"
   },
   "dependencies": {
     "astronomy-engine": "^2.1.19"
